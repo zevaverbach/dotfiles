@@ -76,6 +76,18 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
   end,
 })
 
+-- JS/TS: four spaces, no tabs (and keep vim-sleuth from overriding it)
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact' },
+  callback = function()
+    vim.b.sleuth_automatic = 0
+    vim.opt_local.tabstop = 4
+    vim.opt_local.shiftwidth = 4
+    vim.opt_local.softtabstop = 4
+    vim.opt_local.expandtab = true
+  end,
+})
+
 -- Golang: hard tabs, width 4
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'go',

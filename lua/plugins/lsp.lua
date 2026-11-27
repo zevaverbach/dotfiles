@@ -130,9 +130,8 @@ return {
 
     require('mason').setup()
 
-    local ensure_installed = vim.tbl_keys(servers or {})
-    vim.list_extend(ensure_installed, { 'stylua' })
-    require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+    -- Auto-install on launch is disabled (it forced Enter prompts at startup).
+    -- Install servers/tools manually with :Mason when needed.
 
     require('mason-lspconfig').setup {
       -- Prevent mason-lspconfig from auto-enabling every installed server.
