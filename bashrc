@@ -128,7 +128,7 @@ fi
 export UV_LINK_MODE=symlink
 export PS1="+ "
 PATH="$PATH:/usr/local/bin"
-eval "$(/usr/local/bin/brew shellenv)"
+eval "$(/home/linuxbrew/.linuxbrew/Homebrew/bin/brew shellenv)"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -144,3 +144,4 @@ export PATH="$HOME/.local/bin:$PATH"
 # PAI alias
 alias pai='bun /Users/zev/.claude/PAI/Tools/pai.ts'
 
+export PATH="$HOME/.npm-global/bin:$PATH"
